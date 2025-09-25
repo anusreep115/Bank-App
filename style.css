@@ -1,0 +1,49 @@
+*{
+    font-family: "Playfair Display", serif;
+}
+
+.firstimage{
+    width: 50px;
+}
+button{
+    margin-left: 10px   ;
+}
+.row {
+  display: flex;
+  margin-top: 50px;
+}
+
+.col-6 {
+  flex: 1;              
+  
+}
+
+.col-6 img.secondimage {
+  max-width: 100%;       
+  height: auto;
+  display: block;
+  margin: 0 auto;        
+}
+.footer
+{
+   padding-top: 30px;
+    display: flex;
+}
+.social ul{
+    margin-left: 800px;
+    
+    list-style: none;
+    display: flex;
+}
+.social ul li{
+    padding-left: 30px;
+}
+.content{
+    display: flex;
+}
+ul{
+    list-style: none;
+}
+.contact{
+    display: flex;
+}

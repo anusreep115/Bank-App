@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bitter:ital,wght@0,100..900;1,100..900&family=Dancing+Script:wght@400..700&family=Dosis:wght@200..800&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mozilla+Headline:wght@200..700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+        <style>
+            *{
+    font-family: "Playfair Display", serif;
+}
+        </style>
+</head>
+<body>
+    <div class="card bg-light" style="width: 400px; margin-left: 38%; margin-top: 5%;">
+        <img style="width: 100px; border-radius: 100%; margin-left: 150px;margin-top: 30px;" src="https://thumbs.dreamstime.com/b/bank-icon-building-classic-greek-temple-style-isolated-white-background-eps-file-available-31873148.jpg" alt="">
+        <h4 class="text-center">My Bank</h4>
+        <input id="acntno" class="form-control mt-3 w-75" type="text" placeholder="Account number" style="margin-left: 50px;">
+        <input id="pswd" class="form-control mt-3 w-75" type="password" placeholder="Password" style="margin-left: 50px;">
+        <button onclick="mainlogin()" class="btn btn-primary mt-5 w-75" style="margin-left: 50px;">Login</button>
+        <button class="btn text-primary mt-3">Forget password?</button> <button onclick="signup()" class="btn text-primary">Sign up</button>
+
+    </div>
+</body>
+<script>
+    function signup(){
+    window.location='./signup.html'
+}
+
+function mainlogin(){
+    let key=acntno.value
+    let user=JSON.parse(localStorage.getItem(key))
+    if(user.accountno in localStorage){
+        if(user.accountno==acntno.value){
+            if(user.password==pswd.value){
+                alert('Login Successful')
+                window.location='./welcome.html'
+            }
+            else{
+                alert('Invalid Cridential')
+            }
+            
+        }
+    }
+    else{
+        alert('Invalid account number')
+    }
+}
+</script>
+</html>
